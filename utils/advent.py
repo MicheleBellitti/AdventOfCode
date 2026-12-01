@@ -18,6 +18,22 @@ def logcont(s, *a):
     sys.stderr.flush()
 
 
+def load_dotenv(path=None):
+    """Load KEY=value lines from .env (repo root by default) into os.environ.
+
+    Variables already set in the environment are left untouched.
+    """
+    path = path or os.path.join(REPO_DIR, '.env')
+    if not os.path.isfile(path):
+        return
+    with open(path, encoding='utf-8') as f:
+        for line in f:
+            line = line.strip()
+            if line and not line.startswith('#') and '=' in line:
+                key, value = line.split('=', 1)
+                os.environ.setdefault(key.strip(), value.strip().strip('\'"'))
+
+
 def check_or_die(resp):
     if resp.status_code != 200:
         logcont('\n')
@@ -163,11 +179,15 @@ def submit_answer(part, answer):
 URL = 'https://adventofcode.com/{:d}/day/{:d}/{:s}'
 SESSION = ''
 UTILS_DIR = os.path.dirname(os.path.realpath(__file__))
+REPO_DIR = os.path.dirname(UTILS_DIR)
 # CACHE_DIR = os.path.join(UTILS_DIR, '..', 'inputs')
 CACHE_DIR = os.path.join(Path(sys.argv[0]).parent)
 YEAR = -1
 DAY = -1
 REQUESTS = find_spec('requests')
+
+# Make AOC_SESSION from .env available to every solution that imports utils
+load_dotenv()
 
 if REQUESTS:
     import requests

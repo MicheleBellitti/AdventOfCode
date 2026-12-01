@@ -65,13 +65,7 @@ Put it in a `.env` file at the repository root (it is git-ignored):
 AOC_SESSION=your_cookie_value
 ```
 
-`aoi` and `aot` load `.env` automatically. To run `download_puzzle.py` or a solution directly, load it in the terminal first:
-
-```bash
-set -a; source .env; set +a
-```
-
-Alternatively, add `export AOC_SESSION=...` to your `~/.zshrc`. The cookie expires eventually: if downloads start failing, repeat the steps above.
+`.env` is loaded automatically by `aoi`, `aot`, `download_puzzle.py` and every solution that imports `utils`. Alternatively, add `export AOC_SESSION=...` to your `~/.zshrc`. The cookie expires eventually: if downloads start failing, repeat the steps above.
 
 ## Daily workflow
 
@@ -83,7 +77,7 @@ All commands run from the repository root, with the virtual environment active.
    python create.py        # asks for the day, uses the current year
    ```
 
-2. **Download your input** into `in.txt` (the folder must already exist):
+2. **Download your input** into `in.txt`:
 
    ```bash
    python download_puzzle.py           # today

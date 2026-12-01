@@ -3,8 +3,11 @@ import os
 import sys
 from datetime import datetime
 
+from utils.advent import load_dotenv
+
 
 def download_input(year, day):
+    load_dotenv()
     session_cookie = os.getenv("AOC_SESSION")
     if not session_cookie:
         raise ValueError("Session cookie not set in environment variables")
@@ -14,8 +17,9 @@ def download_input(year, day):
     response = requests.get(url, cookies=cookies, timeout=10)
 
     if response.status_code == 200:
-        base_dir = os.getcwd()
-        with open(f"{base_dir}/{year}/day{str(day).zfill(2)}/in.txt", "w") as file:
+        day_dir = f"{os.getcwd()}/{year}/day{str(day).zfill(2)}"
+        os.makedirs(day_dir, exist_ok=True)
+        with open(f"{day_dir}/in.txt", "w") as file:
             file.write(response.text)
     else:
         print(
