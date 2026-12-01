@@ -48,12 +48,15 @@ if __name__ == "__main__":
 
 """
 
-    with open(os.path.join(day_dir, "solution.py"), "w", encoding="utf-8") as f:
-        f.write(solution_template)
-
-    open(os.path.join(day_dir, "in.txt"), "w", encoding="utf-8").close()
-    
-    open(os.path.join(day_dir, "test.txt"), "w", encoding="utf-8").close()
+    # Never overwrite existing files: they may hold your solution or input
+    files = {"solution.py": solution_template, "in.txt": "", "test.txt": ""}
+    for name, content in files.items():
+        path = os.path.join(day_dir, name)
+        if os.path.exists(path):
+            print(f"{path} already exists, left untouched")
+            continue
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(content)
 
 if __name__ == "__main__":
     year = datetime.now().year

@@ -74,7 +74,7 @@ All commands run from the repository root, with the virtual environment active.
 1. **Create the day's folder** with the solution template and empty input files:
 
    ```bash
-   python create.py        # asks for the day, uses the current year
+   python create.py        # asks for the day, never overwrites existing files
    ```
 
 2. **Download your input** into `in.txt`:
@@ -96,6 +96,30 @@ All commands run from the repository root, with the virtual environment active.
    `aoi` and `aot` pick the year and day from today's date, so they only work during the event.
 
 `./aoi` also **submits** the answers through `auto_submit()` in `utils/advent.py`, skipping parts that still return `None`. `./aot` never submits. aocd won't resend an answer it has already sent, or one it already knows is wrong. When an answer is right, it opens the puzzle page in the browser so you can read part 2. Wrong answers lock you out for a while, so check your solution with `./aot` first.
+
+## Automatic download at unlock (macOS)
+
+`daily.py` waits for the puzzle to unlock (midnight US Eastern time, 06:00 in Italy), downloads the input and creates the day's folder from the template. It never overwrites existing files. A launchd job runs it at 05:59 every day of December. To install it, from the repository root:
+
+```bash
+sed "s|@REPO@|$PWD|g" aoc-daily.plist > ~/Library/LaunchAgents/com.michelebellitti.aoc-daily.plist
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.michelebellitti.aoc-daily.plist
+```
+
+- The output goes to `daily.log`.
+- A locked screen is fine. If the Mac is asleep at 05:59, the job runs as soon as it wakes up. If it's off, the run is skipped: launch `python daily.py` by hand.
+- To have the input ready at 06:00 even when the Mac is asleep, schedule a daily wake. The job runs under `caffeinate`, so the Mac stays awake until the download is done:
+
+  ```bash
+  sudo pmset repeat wake MTWRFSU 05:59:00   # remove it after December: sudo pmset repeat cancel
+  ```
+- To run it right away: `launchctl kickstart gui/$(id -u)/com.michelebellitti.aoc-daily`
+- To remove it:
+
+  ```bash
+  launchctl bootout gui/$(id -u)/com.michelebellitti.aoc-daily
+  rm ~/Library/LaunchAgents/com.michelebellitti.aoc-daily.plist
+  ```
 
 ## Running a past day
 

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  launchd job that runs daily.py at 05:59 every day of December.
+  caffeinate keeps the Mac awake while the script waits for the unlock and downloads.
+  @REPO@ is replaced with the repository path at install time (see README).
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.michelebellitti.aoc-daily</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/caffeinate</string>
+        <string>-is</string>
+        <string>@REPO@/.venv/bin/python</string>
+        <string>-u</string>
+        <string>@REPO@/daily.py</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>@REPO@</string>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Month</key>
+        <integer>12</integer>
+        <key>Hour</key>
+        <integer>5</integer>
+        <key>Minute</key>
+        <integer>59</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>@REPO@/daily.log</string>
+    <key>StandardErrorPath</key>
+    <string>@REPO@/daily.log</string>
+</dict>
+</plist>

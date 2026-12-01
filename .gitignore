@@ -1,2 +1,3 @@
 .env
 .venv/
+daily.log
