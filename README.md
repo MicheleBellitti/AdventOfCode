@@ -1,58 +1,111 @@
 # Advent of Code
 
-Welcome to my Advent of Code solutions repository! This repository contains my solutions to the [Advent of Code](https://adventofcode.com/) puzzles. Each year, a new set of puzzles is released, and this repository is organized to handle different years and versions.
+My solutions to the [Advent of Code](https://adventofcode.com/) puzzles, in Python.
 
-## Directory Structure
+## Directory structure
 
-The repository is organized by year, with each year having its own directory. Inside each year's directory, you will find the solutions to the puzzles for that specific year.
+Each year has its own folder, with one folder per day:
 
-## Usage
-
-To run the solutions, you need to have Python 3.10 installed.
-To install it:
-
-- On Windows, you can download it from [here](https://www.python.org/downloads/windows/).
-- On Linux, you can run the following commands:
-
-```bash
-sudo apt-get update
-sudo apt-get install python3.6
+```
+YYYY/dayXX/
+  solution.py   # the solution, reads the input from stdin
+  in.txt        # your real puzzle input
+  test.txt      # the small example from the puzzle text
 ```
 
-- On MacOS, you can use [Homebrew](https://brew.sh/):
+2022 uses an older layout (`dayN.py`, `input#N.txt`).
+
+## Setup
+
+### 1. Python
+
+You need **Python 3.9 or newer**. On macOS, the system `/usr/bin/python3` works.
+
+### 2. Virtual environment and packages
+
+From the repository root, with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-brew install python@3.10
+uv venv
+uv pip install -r requirements.txt
+source .venv/bin/activate
 ```
 
-Then, choose a year and a day and change into the directory for that year and day.
+or with plain Python:
 
 ```bash
-cd YYYY/dayXX/
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-For example, if you want to run the solutions for 2022's day 1, you would run the following:
+The virtual environment also provides the `python` command that `aoi` and `aot` call. Activate it (`source .venv/bin/activate`) every time you open a new terminal. With uv you can skip activating and prefix commands with `uv run` instead, e.g. `uv run ./aot`. Don't use `uv run pip install`: without a virtual environment it targets uv's own Python, which refuses the install.
+
+### 3. Make `utils` importable
+
+The solutions do `from utils.advent import *` but run from their own folder, so Python must know where the repository is. Run this once, with the virtual environment active:
 
 ```bash
-cd 2022/day01/
+echo "$PWD" > "$(python -c 'import site; print(site.getsitepackages()[0])')/aoc-repo.pth"
 ```
 
-Then, you can run the solutions with the following command:
+Don't use `pip install -e .`: `setup.py` no longer installs a package, it generates solution templates.
+
+### 4. Session cookie (`AOC_SESSION`)
+
+Downloading inputs and submitting answers needs your Advent of Code session cookie:
+
+1. Log in to https://adventofcode.com.
+2. Open the browser dev tools (`Cmd+Option+I`), go to **Application → Cookies** (Chrome) or **Storage → Cookies** (Firefox/Safari) for `https://adventofcode.com`.
+3. Copy the value of the `session` cookie.
+
+Put it in a `.env` file at the repository root (it is git-ignored):
+
+```
+AOC_SESSION=your_cookie_value
+```
+
+`aoi` and `aot` load `.env` automatically. To run `download_puzzle.py` or a solution directly, load it in the terminal first:
 
 ```bash
-python3 solution.py < in.txt
+set -a; source .env; set +a
 ```
 
-In addition, you can run the daily solution by running:
+Alternatively, add `export AOC_SESSION=...` to your `~/.zshrc`. The cookie expires eventually: if downloads start failing, repeat the steps above.
+
+## Daily workflow
+
+All commands run from the repository root, with the virtual environment active.
+
+1. **Create the day's folder** with the solution template and empty input files:
+
+   ```bash
+   python create.py        # asks for the day, uses the current year
+   ```
+
+2. **Download your input** into `in.txt` (the folder must already exist):
+
+   ```bash
+   python download_puzzle.py           # today
+   python download_puzzle.py 2026 1    # a specific year and day
+   ```
+
+3. **Paste the example** from the puzzle text into `test.txt`.
+
+4. **Run today's solution:**
+
+   ```bash
+   ./aot    # on test.txt
+   ./aoi    # on in.txt
+   ```
+
+   `aoi` and `aot` pick the year and day from today's date, so they only work during the event.
+
+The template doesn't submit answers. When you're sure of a result from `in.txt`, submit it on the website, or add `submit(p_1, part='a', day=day, year=year)` to `process_input` for a single run. Don't leave it there: it would also run with `./aot` and submit the example's answer, and wrong answers lock you out for a while.
+
+## Running a past day
 
 ```bash
-aoi
+cd 2023/day01
+python solution.py < in.txt
 ```
-
-or
-
-```bash
-aot
-```
-
-For testing it on a smaller input.

@@ -32,8 +32,7 @@ def process_input(year, day):
     
     # code
     p_1, p_2 = p1(inp), p2(inp)
-    submit(p_1, part='a', day=day, year=year)
-    
+
     return p_1, p_2
     
 if __name__ == "__main__":

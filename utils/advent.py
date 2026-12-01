@@ -3,7 +3,7 @@ import re
 import sys
 from contextlib import suppress
 from datetime import datetime, timedelta
-from importlib import find_loader
+from importlib.util import find_spec
 from pathlib import Path
 from time import sleep
 
@@ -167,7 +167,7 @@ UTILS_DIR = os.path.dirname(os.path.realpath(__file__))
 CACHE_DIR = os.path.join(Path(sys.argv[0]).parent)
 YEAR = -1
 DAY = -1
-REQUESTS = find_loader('requests')
+REQUESTS = find_spec('requests')
 
 if REQUESTS:
     import requests

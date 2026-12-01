@@ -28,5 +28,12 @@ run_solution() {
 
 input_type="test"
 
+# Load AOC_SESSION (and any other variables) from .env, if present
+if [[ -f "$(pwd)/.env" ]]; then
+    set -a
+    source "$(pwd)/.env"
+    set +a
+fi
+
 read year day <<< $(get_current_year_day)
 run_solution $year $day $input_type

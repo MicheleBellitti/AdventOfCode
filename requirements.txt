@@ -1,0 +1,8 @@
+# Used by aoi/aot, create.py, download_puzzle.py and utils/
+requests
+advent-of-code-data
+
+# Used by some past solutions (2022 days 8, 9, 12, 18 and 2023 day 11)
+numpy
+matplotlib
+fill_voids
