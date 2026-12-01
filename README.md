@@ -90,12 +90,12 @@ All commands run from the repository root, with the virtual environment active.
 
    ```bash
    ./aot    # on test.txt
-   ./aoi    # on in.txt
+   ./aoi    # on in.txt, and submits the answers
    ```
 
    `aoi` and `aot` pick the year and day from today's date, so they only work during the event.
 
-The template doesn't submit answers. When you're sure of a result from `in.txt`, submit it on the website, or add `submit(p_1, part='a', day=day, year=year)` to `process_input` for a single run. Don't leave it there: it would also run with `./aot` and submit the example's answer, and wrong answers lock you out for a while.
+`./aoi` also **submits** the answers through `auto_submit()` in `utils/advent.py`, skipping parts that still return `None`. `./aot` never submits. aocd won't resend an answer it has already sent, or one it already knows is wrong. When an answer is right, it opens the puzzle page in the browser so you can read part 2. Wrong answers lock you out for a while, so check your solution with `./aot` first.
 
 ## Running a past day
 

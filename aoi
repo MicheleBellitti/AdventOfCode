@@ -28,6 +28,9 @@ run_solution() {
 
 input_type="in"
 
+# Tell the solution to submit its answers (aot never sets this)
+export AOC_SUBMIT=1
+
 # Load AOC_SESSION (and any other variables) from .env, if present
 if [[ -f "$(pwd)/.env" ]]; then
     set -a

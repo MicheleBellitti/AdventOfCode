@@ -32,6 +32,7 @@ def process_input(year, day):
     
     # code
     p_1, p_2 = p1(inp), p2(inp)
+    auto_submit(p_1, p_2, year, day)  # only submits when run with ./aoi
 
     return p_1, p_2
     

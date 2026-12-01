@@ -176,6 +176,20 @@ def submit_answer(part, answer):
     return False
 
 
+def auto_submit(p1, p2, year, day):
+    """Submit both answers with aocd, but only when run through ./aoi (AOC_SUBMIT=1).
+
+    Parts that are still None are skipped. aocd itself refuses to resubmit an
+    answer it has already sent, or one it already knows is wrong.
+    """
+    if os.environ.get('AOC_SUBMIT') != '1':
+        return
+    from aocd import submit
+    for part, answer in (('a', p1), ('b', p2)):
+        if answer is not None:
+            submit(answer, part=part, day=day, year=year)
+
+
 URL = 'https://adventofcode.com/{:d}/day/{:d}/{:s}'
 SESSION = ''
 UTILS_DIR = os.path.dirname(os.path.realpath(__file__))
